@@ -1,0 +1,42 @@
+name: Daily AI Model Pricing Sync
+
+on:
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-and-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Run unit tests
+        run: npm test
+
+      - name: Sync live LLM pricing
+        run: npm run sync
+
+      - name: Verify static build
+        run: npm run build
+
+      - name: Commit updated pricing data
+        run: |
+          git config user.name "tokenmeter-bot"
+          git config user.email "tokenmeter-bot@users.noreply.github.com"
+          if ! git diff --quiet src/data/models.json; then
+            git add src/data/models.json
+            git commit -m "chore(data): daily automated LLM pricing sync"
+            git push
+          else
+            echo "No pricing changes detected."
+          fi

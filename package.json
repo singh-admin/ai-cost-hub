@@ -1,0 +1,15 @@
+{
+  "name": "tokenmeter",
+  "version": "1.0.0",
+  "description": "Zero-dependency static AI API pricing directory, token counter, and cost calculator with automated daily pricing sync and AdSense readiness.",
+  "type": "module",
+  "scripts": {
+    "sync": "node scripts/sync-models.ts",
+    "build": "node scripts/build.ts",
+    "preview": "node scripts/preview.ts",
+    "test": "node --test tests/*.test.ts"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}
