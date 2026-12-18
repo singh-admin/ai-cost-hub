@@ -25,19 +25,3 @@ npm run sync  # Fetch latest model pricing (falls back safely if offline)
 npm run build # Build static site into ./dist
 npm run preview # Serve ./dist locally on http://127.0.0.1:4173
 ```
-
-## Turning On Real Monetization (Step-by-Step)
-
-1. **Deploy with a Custom Domain**  
-   Push this folder to a GitHub repository and connect it to Cloudflare Pages (`Build command: npm run build`, `Output directory: dist`) with a custom `.com` / `.dev` domain.
-2. **Configure Site URL & AdSense**  
-   Set environment variables in your host (or edit `src/config/site.ts`):
-   - `SITE_URL=https://yourdomain.com`
-   - `ADSENSE_CLIENT_ID=ca-pub-xxxxxxxxxxxxxxxx`
-   - `ADSENSE_SLOT_TOP=...`, `ADSENSE_SLOT_MID=...`, `ADSENSE_SLOT_FOOTER=...`
-   - `CONTACT_EMAIL=hello@yourdomain.com`
-   When `ADSENSE_CLIENT_ID` is set, the build automatically adds the AdSense `<script>`, activates ad units, and generates `dist/ads.txt`.
-3. **Add Your Affiliate Referral Links**  
-   Update the `affiliates.partners` URLs in `src/config/site.ts` with your real referral links (OpenRouter, RunPod, DigitalOcean, etc.).
-4. **Submit Sitemap**  
-   Submit `https://yourdomain.com/sitemap.xml` in Google Search Console and Bing Webmaster Tools so all model and comparison pages get indexed quickly.
