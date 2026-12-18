@@ -3,6 +3,9 @@ name: Build and Deploy Static Site
 on:
   push:
     branches: ["main", "master"]
+  workflow_run:
+    workflows: ["Daily AI Model Pricing Sync"]
+    types: [completed]
   workflow_dispatch:
 
 permissions:
@@ -16,6 +19,7 @@ concurrency:
 
 jobs:
   build:
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -31,7 +35,7 @@ jobs:
 
       - name: Build static site
         env:
-          SITE_URL: ${{ vars.SITE_URL }}
+          SITE_URL: ${{ vars.SITE_URL != '' && vars.SITE_URL || format('https://{0}.github.io/{1}', github.repository_owner, github.event.repository.name) }}
           ADSENSE_CLIENT_ID: ${{ vars.ADSENSE_CLIENT_ID }}
           ADSENSE_SLOT_TOP: ${{ vars.ADSENSE_SLOT_TOP }}
           ADSENSE_SLOT_MID: ${{ vars.ADSENSE_SLOT_MID }}
